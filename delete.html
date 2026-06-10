@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Deletion Request</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; color: #333; }
+        nav { margin-bottom: 30px; border-bottom: 1px solid #eaeaea; padding-bottom: 10px; }
+        nav a { margin-right: 20px; text-decoration: none; color: #0066cc; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        h1 { color: #111; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="email"], input[type="text"], textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { padding: 10px 20px; background-color: #d9534f; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        button:hover { background-color: #c9302c; }
+        .info-box { background-color: #f9f9f9; padding: 15px; border-left: 4px solid #0066cc; margin-bottom: 20px; }
+        .note { font-size: 0.9em; color: #666; margin-top: 10px; display: block; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="delete.html">Data Deletion Request</a>
+    </nav>
+
+    <h1>Account & Data Deletion Request</h1>
+    
+    <div class="info-box">
+        <p>In accordance with Google Play's Data Safety guidelines, you can request the complete deletion of your account and associated data from the app.</p>
+        <p>Please fill out the form below. Clicking the submit button will open your default email application with a pre-filled request. We will process your request and delete your data within 7 to 14 business days.</p>
+    </div>
+
+    <!-- The form triggers the JavaScript function below -->
+    <form id="deleteForm" onsubmit="generateEmail(event)">
+        
+        <div class="form-group">
+            <label for="userEmail">Email Address associated with the account:</label>
+            <input type="email" id="userEmail" required placeholder="you@example.com">
+        </div>
+
+        <div class="form-group">
+            <label for="username">Username / Account ID (if applicable):</label>
+            <input type="text" id="username" placeholder="Optional">
+        </div>
+
+        <div class="form-group">
+            <label for="details">Additional Details:</label>
+            <textarea id="details" rows="4" placeholder="Any specific information to help us locate your account data..."></textarea>
+        </div>
+
+        <button type="submit">Generate Deletion Email</button>
+        <span class="note">*This will open your email app to send the request securely.</span>
+    </form>
+
+    <script>
+        function generateEmail(event) {
+            // Prevent the page from reloading
+            event.preventDefault();
+
+
+            const supportEmail = "blaz.magdic@gmail.com"; 
+            
+            // Get the values from the form
+            const userEmail = document.getElementById('userEmail').value;
+            const username = document.getElementById('username').value || "Not provided";
+            const details = document.getElementById('details').value || "None";
+
+            // Format the email subject and body
+            const subject = encodeURIComponent("Data Deletion Request - [Your App Name]");
+            const body = encodeURIComponent(
+                "Hello,\n\n" +
+                "I would like to request the deletion of my account and all associated data for [Your App Name].\n\n" +
+                "Here are my details:\n" +
+                "- Account Email: " + userEmail + "\n" +
+                "- Username / ID: " + username + "\n" +
+                "- Additional Details: " + details + "\n\n" +
+                "Please confirm once my data has been successfully deleted.\n\n" +
+                "Thank you."
+            );
+
+            // Open the default mail client with the pre-filled data
+            window.location.href = "mailto:" + supportEmail + "?subject=" + subject + "&body=" + body;
+        }
+    </script>
+
+</body>
+</html>
